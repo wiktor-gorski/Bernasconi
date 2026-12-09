@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bernasconi – Boden Decke Wände</title>
+<meta name="description" content="Maler, Gipser, Bodenbeläge, Platten und Tapeten aus einer Hand. Seit 1947, 8 Standorte in der Schweiz.">
+<script>
+  // Theme vor dem ersten Paint setzen (kein Flackern)
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf8f5;
+    --surface: #ffffff;
+    --surface-2: #f2eee8;
+    --text: #1b1917;
+    --muted: #6a645d;
+    --line: #e7e1d9;
+    --brand: #d7141a;
+    --brand-hover: #b50f14;
+    --brand-soft: #fbe9e9;
+    --btn: #d7141a;
+    --btn-hover: #b50f14;
+    --ink-bg: #1b1917;
+    --ink-text: #f4f0ea;
+    --ink-muted: rgba(244,240,234,.66);
+    --ink-line: rgba(244,240,234,.12);
+    --green: #3a9b35;
+    --star: #f5b301;
+    --shadow: 0 1px 2px rgba(27,25,23,.05), 0 12px 32px -12px rgba(27,25,23,.18);
+    --radius: 18px;
+    --radius-sm: 12px;
+    --max: 1200px;
+    --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-serif: 'Fraunces', Georgia, serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #11100f;
+      --surface: #1a1917;
+      --surface-2: #23211e;
+      --text: #f2eee8;
+      --muted: #a29b92;
+      --line: #2f2c28;
+      --brand: #f0383e;
+      --brand-hover: #ff5257;
+      --brand-soft: #2c1617;
+      --btn: #d61d23;
+      --btn-hover: #e8343a;
+      --ink-bg: #241b1a;
+      --ink-line: rgba(244,240,234,.10);
+      --green: #5cbf55;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 16px 40px -16px rgba(0,0,0,.6);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #11100f;
+    --surface: #1a1917;
+    --surface-2: #23211e;
+    --text: #f2eee8;
+    --muted: #a29b92;
+    --line: #2f2c28;
+    --brand: #f0383e;
+    --brand-hover: #ff5257;
+    --brand-soft: #2c1617;
+    --btn: #d61d23;
+    --btn-hover: #e8343a;
+    --ink-bg: #241b1a;
+    --ink-line: rgba(244,240,234,.10);
+    --green: #5cbf55;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 16px 40px -16px rgba(0,0,0,.6);
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color .3s ease, color .3s ease;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 16px; }
+  @media (min-width: 720px) { .wrap { padding: 0 32px; } }
+
+  h1, h2, h3 { line-height: 1.12; margin: 0; letter-spacing: -0.02em; }
+  h2 { font-size: clamp(30px, 4.2vw, 46px); font-weight: 700; }
+  h2 em, h1 em { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--brand);
+  }
+  .eyebrow::before { content: ""; width: 24px; height: 2px; background: var(--green); border-radius: 2px; }
+  .lead { font-size: 19px; color: var(--muted); max-width: 60ch; }
+  .section { padding: 96px 0; }
+  @media (max-width: 719px) { .section { padding: 72px 0; } }
+  .section-head { display: grid; gap: 16px; margin-bottom: 48px; max-width: 760px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    height: 52px; padding: 0 24px; border-radius: 999px;
+    font: 700 16px/1 var(--font-sans); text-decoration: none; cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: background-color .2s, color .2s, border-color .2s, transform .2s;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--btn); color: #fff; }
+  .btn-primary:hover { background: var(--btn-hover); }
+  .btn-ghost { border-color: var(--line); background: var(--surface); color: var(--text); }
+  .btn-ghost:hover { border-color: var(--text); }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  :focus-visible { outline: 2.5px solid var(--brand); outline-offset: 3px; border-radius: 6px; }
+
+  /* Header */
+  .header {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: saturate(1.4) blur(14px);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .3s, background-color .3s;
+  }
+  .header.scrolled { border-bottom-color: var(--line); }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 24px; }
+  .logo { text-decoration: none; display: inline-grid; line-height: 1; }
+  .logo-word { font: 400 27px/1 Arial, Helvetica, sans-serif; color: var(--brand); letter-spacing: -0.01em; }
+  .logo-word small { font-size: 27px; color: var(--brand); }
+  .logo-rule { height: 2px; background: var(--green); margin: 4px 0 4px; }
+  .logo-sub { font: 400 12.5px/1 Arial, Helvetica, sans-serif; color: var(--text); word-spacing: .35em; letter-spacing: .02em; }
+  .nav { display: none; gap: 28px; }
+  .nav a { text-decoration: none; font-weight: 600; font-size: 15px; color: var(--muted); transition: color .2s; }
+  .nav a:hover { color: var(--text); }
+  .header-actions { display: flex; align-items: center; gap: 10px; }
+  .header-actions .btn { height: 44px; padding: 0 18px; font-size: 15px; }
+  .header-cta { display: none !important; }
+  .icon-btn {
+    width: 44px; height: 44px; border-radius: 999px; display: grid; place-items: center;
+    border: 1.5px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer;
+    transition: border-color .2s;
+  }
+  .icon-btn:hover { border-color: var(--text); }
+  .icon-btn svg { width: 20px; height: 20px; }
+  .theme-toggle .sun { display: none; }
+  :root[data-theme="dark"] .theme-toggle .sun { display: block; }
+  :root[data-theme="dark"] .theme-toggle .moon { display: none; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .theme-toggle .sun { display: block; }
+    :root:not([data-theme="light"]) .theme-toggle .moon { display: none; }
+  }
+  .menu-toggle { display: grid; }
+  @media (min-width: 1000px) {
+    .nav { display: flex; }
+    .menu-toggle { display: none; }
+    .header-cta { display: inline-flex !important; }
+  }
+  .mobile-nav {
+    display: none; border-top: 1px solid var(--line); padding: 8px 0 20px;
+  }
+  .mobile-nav.open { display: block; }
+  .mobile-nav a { display: block; padding: 14px 0; font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--line); }
+  .mobile-nav .btn { margin-top: 16px; width: 100%; }
+  @media (min-width: 1000px) { .mobile-nav { display: none !important; } }
+
+  /* Hero */
+  .hero { padding: 40px 0 0; }
+  @media (min-width: 960px) { .hero { padding: 60px 0 0; } }
+  .hero-top { display: grid; gap: 24px; align-items: end; }
+  @media (min-width: 1000px) { .hero-top { grid-template-columns: 1.4fr 1fr; gap: 56px; } }
+  .hero h1 { font-size: clamp(35px, 4vw, 58px); font-weight: 800; margin: 20px 0 0; }
+  @media (min-width: 560px) { .hero h1 .nw { white-space: nowrap; } }
+  .hero h1 .accent { color: var(--brand); }
+  .hero .lead { margin: 0 0 24px; font-size: 18px; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  @media (max-width: 559px) { .hero-ctas .btn { flex: 1 1 100%; } }
+  @media (min-width: 1000px) { .hero-ctas { flex-wrap: nowrap; } .hero-ctas .btn { padding: 0 20px; font-size: 15.5px; white-space: nowrap; } }
+
+  .hero-stage { position: relative; max-width: 1640px; margin: 40px auto 0; padding: 0 16px; }
+  @media (min-width: 720px) { .hero-stage { padding: 0 24px; margin-top: 52px; } }
+  .hero-media {
+    position: relative; height: 360px; border-radius: 28px; overflow: hidden;
+    background: var(--surface-2); box-shadow: var(--shadow);
+    animation: heroReveal 1.5s cubic-bezier(.2,.7,.1,1) both;
+  }
+  @media (min-width: 720px) { .hero-media { height: auto; aspect-ratio: 1920 / 560; min-height: 380px; } }
+  .hero-parallax { position: absolute; left: 0; right: 0; top: -12%; bottom: -12%; will-change: transform; }
+  .hero-parallax img { width: 100%; height: 100%; object-fit: cover; object-position: 58% 50%; animation: heroZoom 2.6s cubic-bezier(.2,.7,.1,1) both; }
+  .hero-media::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 50%, rgba(10,9,8,.38)); }
+  @keyframes heroReveal { from { clip-path: inset(7% 9% 7% 9% round 28px); opacity: .4; } to { clip-path: inset(0 round 28px); opacity: 1; } }
+  @keyframes heroZoom { from { transform: scale(1.2); } to { transform: scale(1.02); } }
+
+  .float-card {
+    position: absolute; z-index: 2; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 14px 18px;
+    animation: floatIn .9s .8s cubic-bezier(.2,.7,.1,1) both;
+  }
+  .float-rating { left: 44px; bottom: 28px; display: flex; gap: 14px; align-items: center; }
+  .float-rating .big { font-size: 34px; font-weight: 800; line-height: 1; }
+  .float-rating small { display: block; color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .float-since { right: 44px; top: 28px; text-align: center; padding: 14px 22px; animation-delay: 1s; }
+  .float-since .yr { font-family: var(--font-serif); font-size: 36px; line-height: 1; color: var(--brand); }
+  .float-since small { display: block; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-top: 6px; }
+  .hero-caption {
+    position: absolute; z-index: 2; right: 44px; bottom: 28px; display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 700; color: #fff; background: rgba(20,18,16,.42);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,.22); padding: 8px 14px; border-radius: 999px;
+    animation: floatIn .9s 1.2s cubic-bezier(.2,.7,.1,1) both;
+  }
+  .hero-caption::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #5cbf55; }
+  @keyframes floatIn { from { opacity: 0; transform: translateY(16px) scale(.96); } to { opacity: 1; transform: none; } }
+  @media (max-width: 719px) {
+    .float-rating { left: 28px; bottom: 16px; padding: 10px 14px; gap: 10px; }
+    .float-rating .big { font-size: 26px; }
+    .float-since { right: 28px; top: 16px; padding: 10px 14px; }
+    .float-since .yr { font-size: 26px; }
+    .float-since small { font-size: 10px; }
+    .hero-caption { display: none; }
+  }
+
+  .hero-trust { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 32px; padding: 32px 0 64px; }
+  @media (max-width: 559px) {
+    .hero-trust { display: grid; grid-template-columns: 1fr; gap: 14px; padding: 28px 0 48px; }
+    .hero-trust .trust-item:first-child { display: none; } /* Google steht schon auf dem Bild */
+  }
+  .trust-item { display: flex; align-items: center; gap: 12px; }
+  .trust-item strong { display: block; font-size: 17px; line-height: 1.2; }
+  .trust-item > div > span { display: block; font-size: 14px; color: var(--muted); line-height: 1.3; }
+  .trust-item .stars { vertical-align: -1px; margin-left: 4px; }
+  .trust-icon { width: 40px; height: 40px; border-radius: 50%; background: var(--brand-soft); color: var(--brand); display: grid; place-items: center; flex: none; }
+  .trust-icon svg { width: 20px; height: 20px; }
+  .g-badge { width: 40px; height: 40px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); display: grid; place-items: center; flex: none; }
+  .g-badge svg { width: 20px; height: 20px; }
+  .stars { display: inline-flex; gap: 2px; color: var(--star); }
+  .stars svg { width: 16px; height: 16px; }
+
+  /* Gewerke-Leiste */
+  .trade-strip { border-block: 1px solid var(--line); background: var(--surface); overflow: hidden; }
+  .trade-track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+  .trade-track span { display: inline-flex; align-items: center; gap: 28px; padding: 22px 14px; font-weight: 700; font-size: 18px; white-space: nowrap; }
+  .trade-track span::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--brand); margin-left: 14px; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* Vergleich */
+  .compare { display: grid; gap: 20px; }
+  @media (min-width: 860px) { .compare { grid-template-columns: 1fr 1fr; } }
+  .compare-card { border-radius: var(--radius); padding: 32px; border: 1px solid var(--line); background: var(--surface); }
+  .compare-card h3 { font-size: 22px; margin-bottom: 6px; }
+  .compare-card .sub { color: var(--muted); font-size: 15px; margin: 0 0 24px; }
+  .compare-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .compare-card li { display: flex; gap: 12px; align-items: flex-start; }
+  .compare-card li svg { width: 22px; height: 22px; flex: none; margin-top: 2px; }
+  .compare-card.old li svg { color: var(--muted); }
+  .compare-card.old li { color: var(--muted); }
+  .compare-card.new { background: var(--ink-bg); color: var(--ink-text); border-color: var(--ink-line); position: relative; overflow: hidden; }
+  .compare-card.new .sub { color: var(--ink-muted); }
+  .compare-card.new li svg { color: var(--brand); }
+  .compare-card.new::after {
+    content: ""; position: absolute; right: -60px; top: -60px; width: 200px; height: 200px; border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--brand) 45%, transparent), transparent 70%);
+  }
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; margin-bottom: 18px; }
+  .compare-card.old .tag { background: var(--surface-2); color: var(--muted); }
+  .compare-card.new .tag { background: var(--btn); color: #fff; }
+
+  /* Stats */
+  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-top: 56px; }
+  @media (min-width: 860px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+  .stat { background: var(--surface); padding: 28px 24px; }
+  .stat .num { font-size: clamp(34px, 4vw, 48px); font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  .stat .num span { color: var(--brand); }
+  .stat p { margin: 10px 0 0; color: var(--muted); font-size: 15px; line-height: 1.4; }
+
+  /* Leistungen */
+  .services { display: grid; gap: 16px; }
+  @media (min-width: 640px) { .services { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .services { grid-template-columns: repeat(3, 1fr); } }
+  .service {
+    --mx: 85%; --my: 90%;
+    position: relative; overflow: hidden; isolation: isolate; min-height: 390px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    cursor: pointer; outline-offset: 3px;
+    transition: border-color .35s, transform .5s cubic-bezier(.2,.7,.1,1), box-shadow .5s;
+  }
+  /* Spotlight, folgt der Maus */
+  .service::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .4s;
+    background: radial-gradient(380px circle at var(--mx) var(--my), color-mix(in srgb, var(--brand) 16%, transparent), transparent 65%);
+  }
+  .service-front { position: relative; height: 100%; padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+  .service-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .service-icon {
+    width: 52px; height: 52px; border-radius: 14px; background: var(--brand-soft); color: var(--brand);
+    display: grid; place-items: center; transition: transform .5s cubic-bezier(.2,.7,.1,1), background-color .3s, color .3s;
+  }
+  .service-icon svg { width: 26px; height: 26px; }
+  .bkp { font-size: 12px; font-weight: 700; color: var(--muted); border: 1px solid var(--line); padding: 4px 9px; border-radius: 999px; }
+  .service h3 { font-size: 21px; }
+  .service-front p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 2px; }
+  .chips span { font-size: 13px; font-weight: 600; background: var(--surface-2); padding: 5px 10px; border-radius: 999px; }
+  .service-more { margin-top: auto; display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; color: var(--brand); }
+  .service-more .plus { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid currentColor; display: grid; place-items: center; transition: transform .5s cubic-bezier(.2,.7,.1,1); }
+  .service-more .plus svg { width: 14px; height: 14px; }
+
+  /* Detail-Ebene: kreisförmiger Reveal ab Mausposition */
+  .service-detail {
+    position: absolute; inset: 0; z-index: 2; padding: 28px;
+    display: flex; flex-direction: column; gap: 12px;
+    background: var(--ink-bg); color: var(--ink-text);
+    clip-path: circle(0% at var(--mx) var(--my));
+    transition: clip-path .7s cubic-bezier(.65,0,.35,1);
+    pointer-events: none;
+  }
+  .service-detail::after {
+    content: ""; position: absolute; right: -80px; bottom: -80px; width: 240px; height: 240px; border-radius: 50%; z-index: -1;
+    background: radial-gradient(circle, color-mix(in srgb, var(--brand) 40%, transparent), transparent 70%);
+  }
+  .service-detail > * { opacity: 0; transform: translateY(12px); transition: opacity .35s, transform .35s; }
+  .detail-kicker { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); display: flex; align-items: center; gap: 8px; }
+  .detail-kicker::before { content: ""; width: 18px; height: 2px; background: var(--green); border-radius: 2px; }
+  .service-detail h3 { font-size: 21px; }
+  .service-detail p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--ink-muted); }
+  .detail-list { list-style: none; margin: 2px 0 0; padding: 0; display: grid; gap: 8px; }
+  .detail-list li { display: flex; gap: 10px; font-size: 14.5px; line-height: 1.4; }
+  .detail-list svg { width: 18px; height: 18px; color: var(--brand); flex: none; margin-top: 1px; }
+  .detail-cta {
+    margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px;
+    color: #fff; background: var(--btn); text-decoration: none; font-weight: 700; font-size: 14.5px;
+    padding: 10px 16px; border-radius: 999px; transition: background-color .2s, gap .25s;
+  }
+  .detail-cta:hover { background: var(--btn-hover); gap: 12px; }
+  .detail-cta svg { width: 16px; height: 16px; }
+
+  /* Zustand: offen (Hover auf Desktop, Tippen auf Touch, Tastatur-Fokus) */
+  .service.open .service-detail, .service:focus-within .service-detail { clip-path: circle(150% at var(--mx) var(--my)); pointer-events: auto; }
+  .service.open .service-detail > *, .service:focus-within .service-detail > * { opacity: 1; transform: none; }
+  .service.open, .service:focus-within { border-color: var(--ink-line); transform: translateY(-4px); box-shadow: var(--shadow); }
+  @media (hover: hover) {
+    .service:hover::before { opacity: 1; }
+    .service:hover .service-detail { clip-path: circle(150% at var(--mx) var(--my)); pointer-events: auto; }
+    .service:hover .service-detail > * { opacity: 1; transform: none; }
+    .service:hover { border-color: var(--ink-line); transform: translateY(-4px); box-shadow: var(--shadow); }
+    .service:hover .service-icon { transform: rotate(-8deg) scale(1.08); background: var(--btn); color: #fff; }
+    .service:hover .service-more .plus { transform: rotate(135deg); }
+  }
+  .service.open .service-detail > *:nth-child(1), .service:hover .service-detail > *:nth-child(1) { transition-delay: .18s; }
+  .service.open .service-detail > *:nth-child(2), .service:hover .service-detail > *:nth-child(2) { transition-delay: .24s; }
+  .service.open .service-detail > *:nth-child(3), .service:hover .service-detail > *:nth-child(3) { transition-delay: .30s; }
+  .service.open .service-detail > *:nth-child(4), .service:hover .service-detail > *:nth-child(4) { transition-delay: .36s; }
+  .service.open .service-detail > *:nth-child(5), .service:hover .service-detail > *:nth-child(5) { transition-delay: .42s; }
+  .services-hint { margin-top: 20px; font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+  .services-hint .touch { display: none; }
+  @media (hover: none) { .services-hint .mouse { display: none; } .services-hint .touch { display: inline; } }
+
+  /* Reviews */
+  .reviews-section { background: var(--surface-2); overflow: hidden; }
+  .reviews-head { display: grid; gap: 32px; margin-bottom: 48px; align-items: start; }
+  @media (min-width: 960px) { .reviews-head { grid-template-columns: 1fr 440px; gap: 64px; } }
+  .reviews-head .lead { margin-top: 16px; }
+  .mentions { margin-top: 28px; }
+  .mentions h4 { margin: 0 0 12px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .mention-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .mention-chips span {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600;
+    background: var(--surface); border: 1px solid var(--line); padding: 7px 12px; border-radius: 999px;
+  }
+  .mention-chips b { font-size: 12px; color: var(--brand); background: var(--brand-soft); padding: 2px 7px; border-radius: 999px; }
+
+  .rating-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); }
+  .rating-top { display: flex; align-items: center; gap: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+  .rating-top .score { font-size: 64px; font-weight: 800; line-height: .9; letter-spacing: -0.04em; }
+  .rating-top .stars svg { width: 20px; height: 20px; }
+  .rating-top p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+  @media (max-width: 559px) { .rating-card { padding: 22px; } .rating-top { gap: 16px; } .rating-top .score { font-size: 50px; } .g-line { font-size: 14px; } }
+  .g-line { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; margin-top: 6px; }
+  .g-line svg { width: 18px; height: 18px; }
+  .dist { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 8px; }
+  .dist li { display: grid; grid-template-columns: 28px 1fr 34px; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); font-weight: 600; }
+  .dist li span:first-child { display: inline-flex; align-items: center; gap: 3px; }
+  .dist li span:first-child svg { width: 11px; height: 11px; color: var(--star); }
+  .dist .bar { height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+  .dist .bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--star); transition: width 1.2s cubic-bezier(.2,.7,.1,1); }
+  .rating-card.in .dist .bar i { width: var(--w); }
+  .dist li:nth-child(2) .bar i { transition-delay: .1s; }
+  .dist li:nth-child(3) .bar i { transition-delay: .2s; }
+  .dist li:nth-child(4) .bar i { transition-delay: .3s; }
+  .dist li:nth-child(5) .bar i { transition-delay: .4s; }
+  .dist li span:last-child { text-align: right; }
+  .rating-card .btn { width: 100%; margin-top: 22px; height: 48px; font-size: 15px; }
+  .rating-card .btn svg { width: 18px; height: 18px; }
+
+  /* Bewertungs-Laufband */
+  .marquee {
+    overflow: hidden; padding: 10px 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  }
+  .marquee + .marquee { margin-top: 6px; }
+  .marquee-track { display: flex; gap: 16px; width: max-content; animation: marqueeX 70s linear infinite; }
+  .marquee.reverse .marquee-track { animation-direction: reverse; animation-duration: 80s; }
+  .marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
+  @keyframes marqueeX { to { transform: translateX(calc(-50% - 8px)); } }
+  .review {
+    width: 360px; flex: none; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 22px; display: flex; flex-direction: column; gap: 12px;
+    transition: transform .4s cubic-bezier(.2,.7,.1,1), box-shadow .4s, border-color .3s;
+  }
+  @media (max-width: 559px) { .review { width: 288px; } }
+  .review:hover { transform: translateY(-5px) rotate(-.4deg); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--star) 55%, var(--line)); }
+  .review-head { display: flex; align-items: center; gap: 12px; }
+  .avatar { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #fff; flex: none; }
+  .review-head strong { display: block; font-size: 15.5px; line-height: 1.2; }
+  .review-head small { color: var(--muted); font-size: 13px; }
+  .review-head .g { margin-left: auto; width: 20px; height: 20px; flex: none; }
+  .review p { margin: 0; font-size: 15px; line-height: 1.55; }
+  .review .meta { margin-top: auto; display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+  .review .meta svg { width: 14px; height: 14px; color: var(--green); }
+  .placeholder-note { display: inline-flex; gap: 8px; align-items: center; margin-top: 28px; font-size: 13px; color: var(--muted); background: var(--surface); border: 1px dashed var(--line); padding: 8px 14px; border-radius: 999px; }
+
+  /* Tapeten */
+  .wp-head { display: grid; gap: 32px; margin-bottom: 40px; align-items: end; }
+  @media (min-width: 960px) { .wp-head { grid-template-columns: 1fr 1fr; gap: 64px; } }
+  .feature-list { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 12px 24px; }
+  @media (min-width: 560px) { .feature-list { grid-template-columns: 1fr 1fr; } }
+  .feature-list li { display: flex; gap: 10px; font-size: 15.5px; line-height: 1.45; }
+  .feature-list svg { width: 20px; height: 20px; color: var(--green); flex: none; margin-top: 1px; }
+
+  /* Akkordeon-Galerie */
+  .acc { display: flex; gap: 10px; height: 480px; }
+  .acc-panel {
+    position: relative; flex: 1 1 0; min-width: 0; border-radius: var(--radius); overflow: hidden; cursor: pointer;
+    background: var(--surface-2); outline-offset: 3px;
+    transition: flex-grow .75s cubic-bezier(.65,0,.35,1), box-shadow .4s;
+  }
+  .acc-panel.active { flex-grow: 5.2; box-shadow: var(--shadow); }
+  .acc-panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); transition: transform 1.2s cubic-bezier(.2,.7,.1,1), filter .6s; filter: saturate(.75) brightness(.85); }
+  .acc-panel.active img { transform: scale(1); filter: none; }
+  .acc-panel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,9,8,.05) 35%, rgba(10,9,8,.78)); transition: opacity .5s; }
+  .acc-label {
+    position: absolute; left: 50%; bottom: 24px; z-index: 2; color: #fff; font-weight: 700; font-size: 15px; white-space: nowrap;
+    transform: translateX(-50%) rotate(180deg); writing-mode: vertical-rl; letter-spacing: .04em;
+    transition: opacity .3s;
+  }
+  .acc-num { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); z-index: 2; color: rgba(255,255,255,.85); font-family: var(--font-serif); font-size: 18px; transition: left .6s, transform .6s; }
+  .acc-panel.active .acc-num { left: 24px; transform: none; }
+  .acc-panel.active .acc-label { opacity: 0; }
+  .acc-info { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 28px; color: #fff; }
+  .acc-info > * { opacity: 0; transform: translateY(14px); transition: opacity .4s, transform .5s cubic-bezier(.2,.7,.1,1); }
+  .acc-panel.active .acc-info > * { opacity: 1; transform: none; }
+  .acc-panel.active .acc-info > :nth-child(1) { transition-delay: .3s; }
+  .acc-panel.active .acc-info > :nth-child(2) { transition-delay: .38s; }
+  .acc-panel.active .acc-info > :nth-child(3) { transition-delay: .46s; }
+  .acc-info h3 { font-size: 30px; font-weight: 800; white-space: nowrap; }
+  .acc-info p { margin: 6px 0 14px; color: rgba(255,255,255,.85); font-size: 15.5px; white-space: nowrap; }
+  .acc-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .acc-tags span { font-size: 12.5px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.25); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  @media (max-width: 899px) {
+    .acc { height: auto; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -16px; padding: 0 16px 8px; scrollbar-width: none; }
+    .acc::-webkit-scrollbar { display: none; }
+    .acc-panel, .acc-panel.active { flex: 0 0 78%; height: 400px; scroll-snap-align: center; }
+    .acc-panel img { transform: none; filter: none; }
+    .acc-label { display: none; }
+    .acc-panel .acc-num { left: 20px; transform: none; }
+    .acc-info { padding: 22px; }
+    .acc-info > * { opacity: 1; transform: none; }
+    .acc-info h3 { font-size: 24px; }
+    .acc-info p { white-space: normal; }
+  }
+  .acc-hint { margin-top: 14px; font-size: 14px; color: var(--muted); }
+  .acc-hint .touch { display: none; }
+  @media (max-width: 899px) { .acc-hint .mouse { display: none; } .acc-hint .touch { display: inline; } }
+
+  /* Marken-Laufband */
+  .brands-wrap { margin-top: 56px; }
+  .brands-wrap h4 { margin: 0 0 16px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .logo-marquee .marquee-track { gap: 12px; animation-duration: 45s; }
+  .logo-tile { width: 168px; height: 86px; flex: none; border-radius: var(--radius-sm); overflow: hidden; background: #fff; border: 1px solid var(--line); }
+  .logo-tile img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); filter: grayscale(1); opacity: .7; transition: filter .4s, opacity .4s, transform .4s; }
+  .logo-tile:hover img { filter: none; opacity: 1; transform: scale(1.12); }
+
+  /* Ablauf */
+  .steps { display: grid; gap: 16px; counter-reset: step; }
+  @media (min-width: 700px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+  .step { padding: 28px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); position: relative; }
+  .step::before {
+    counter-increment: step; content: "0" counter(step);
+    font-family: var(--font-serif); font-size: 44px; line-height: 1; color: var(--brand); display: block; margin-bottom: 20px;
+  }
+  .step h3 { font-size: 19px; margin-bottom: 8px; }
+  .step p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+  /* Über uns */
+  .about { display: grid; gap: 40px; align-items: center; }
+  @media (min-width: 960px) { .about { grid-template-columns: 1.1fr 1fr; gap: 64px; } }
+  .about-img { border-radius: 24px; overflow: hidden; aspect-ratio: 3 / 2; box-shadow: var(--shadow); }
+  .about-img img { width: 100%; height: 100%; object-fit: cover; }
+  .about p { color: var(--muted); }
+  .assoc { margin-top: 32px; }
+  .assoc h4 { margin: 0 0 14px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .assoc-logos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  @media (min-width: 560px) { .assoc-logos { grid-template-columns: repeat(5, 1fr); } }
+  .assoc-logos div { background: #fff; border-radius: var(--radius-sm); border: 1px solid var(--line); height: 68px; display: grid; place-items: center; padding: 10px; }
+  .assoc-logos img { max-height: 42px; max-width: 100%; width: auto; object-fit: contain; }
+
+  /* Standorte */
+  .locations { display: grid; gap: 16px; }
+  @media (min-width: 900px) { .locations { grid-template-columns: 1fr 1.4fr; } }
+  .hq { background: var(--btn); color: #fff; border-radius: var(--radius); padding: 32px; display: flex; flex-direction: column; gap: 18px; }
+  .hq h3 { font-size: 24px; }
+  .hq address { font-style: normal; line-height: 1.7; opacity: .95; }
+  .hq a { color: #fff; font-weight: 700; text-decoration: none; }
+  .hq .btn { background: #fff; color: var(--btn); align-self: flex-start; }
+  .hq .btn:hover { background: #fff; opacity: .9; }
+  .loc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media (min-width: 600px) { .loc-grid { grid-template-columns: repeat(4, 1fr); } }
+  .loc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+  .loc svg { width: 20px; height: 20px; color: var(--brand); }
+  .loc strong { font-size: 16px; }
+  .loc small { color: var(--muted); font-size: 13px; }
+
+  /* Kontakt */
+  .contact { background: var(--ink-bg); color: var(--ink-text); border: 1px solid var(--ink-line); border-radius: 28px; padding: 40px 24px; display: grid; gap: 40px; }
+  @media (min-width: 720px) { .contact { padding: 56px; } }
+  @media (min-width: 960px) { .contact { grid-template-columns: 1fr 1.15fr; gap: 64px; } }
+  .contact .eyebrow { color: var(--ink-text); }
+  .contact h2 { margin: 16px 0; }
+  .contact .lead { color: var(--ink-muted); }
+  .contact-points { display: grid; gap: 14px; margin-top: 28px; }
+  .contact-points a { display: flex; align-items: center; gap: 14px; text-decoration: none; font-weight: 700; font-size: 18px; }
+  .contact-points .ci { width: 44px; height: 44px; border-radius: 50%; background: var(--ink-line); display: grid; place-items: center; }
+  .contact-points .ci svg { width: 20px; height: 20px; }
+  .form { background: var(--bg); color: var(--text); border-radius: var(--radius); padding: 28px; display: grid; gap: 14px; }
+  .form-row { display: grid; gap: 14px; }
+  @media (min-width: 560px) { .form-row { grid-template-columns: 1fr 1fr; } }
+  .field { display: grid; gap: 6px; }
+  .field label { font-size: 14px; font-weight: 700; }
+  .field input, .field select, .field textarea {
+    font: inherit; font-size: 16px; color: var(--text); background: var(--surface);
+    border: 1.5px solid var(--line); border-radius: var(--radius-sm); padding: 12px 14px; width: 100%;
+    transition: border-color .2s;
+  }
+  .field textarea { min-height: 110px; resize: vertical; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--brand); }
+  .form .btn { width: 100%; }
+  .form small { color: var(--muted); font-size: 13px; text-align: center; }
+  .form-success { display: none; text-align: center; padding: 32px 8px; }
+  .form-success svg { width: 56px; height: 56px; color: var(--green); margin: 0 auto 12px; }
+  .form.sent > :not(.form-success) { display: none; }
+  .form.sent .form-success { display: block; }
+
+  /* Footer */
+  .footer { padding: 64px 0 120px; border-top: 1px solid var(--line); margin-top: 96px; }
+  @media (min-width: 720px) { .footer { padding-bottom: 48px; } }
+  .footer-grid { display: grid; gap: 32px; }
+  @media (min-width: 800px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }
+  .footer h4 { font-size: 14px; margin: 0 0 14px; }
+  .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .footer a { text-decoration: none; color: var(--muted); font-size: 15px; }
+  .footer a:hover { color: var(--text); }
+  .footer p { color: var(--muted); font-size: 15px; margin: 14px 0 0; }
+  .footer-bottom { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+
+  /* Mobile CTA-Leiste */
+  .mobile-bar {
+    position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60;
+    display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px;
+    padding: 8px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
+    transform: translateY(140%); transition: transform .35s ease;
+  }
+  .mobile-bar.show { transform: none; }
+  .mobile-bar .btn { height: 46px; padding: 0 12px; font-size: 15px; }
+  @media (min-width: 720px) { .mobile-bar { display: none; } }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .trade-track { animation: none; }
+    .marquee-track { animation: none; }
+    .marquee { overflow-x: auto; }
+    .acc-panel, .acc-panel img, .acc-info > *, .review, .dist .bar i { transition: none !important; }
+    .hero-media, .hero-parallax img, .float-card, .hero-caption { animation: none; }
+    .service, .service-detail, .service-detail > *, .service-icon, .service-more .plus { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="star" viewBox="0 0 20 20"><path fill="currentColor" d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></symbol>
+    <symbol id="google" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M7 7l10 10M17 7L7 17"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></g></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0112 2.5a7 7 0 017 7C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  </defs>
+</svg>
+
+<header class="header" id="top">
+  <div class="wrap header-inner">
+    <a href="#top" class="logo" aria-label="Bernasconi – zur Startseite">
+      <span class="logo-word">Bernasconi<small>.ch</small></span>
+      <span class="logo-rule"></span>
+      <span class="logo-sub">Boden Decke Wände</span>
+    </a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="#leistungen">Leistungen</a>
+      <a href="#bewertungen">Bewertungen</a>
+      <a href="#tapeten">Tapeten</a>
+      <a href="#ueber-uns">Über uns</a>
+      <a href="#standorte">Standorte</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Hell/Dunkel umschalten">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a href="#kontakt" class="btn btn-primary header-cta">Offerte anfragen</a>
+      <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobileNav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="wrap mobile-nav" id="mobileNav">
+    <a href="#leistungen">Leistungen</a>
+    <a href="#bewertungen">Bewertungen</a>
+    <a href="#tapeten">Tapeten</a>
+    <a href="#ueber-uns">Über uns</a>
+    <a href="#standorte">Standorte</a>
+    <a href="#kontakt" class="btn btn-primary">Offerte anfragen</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO: stärkstes Argument + Wow-Bild -->
+  <section class="hero">
+    <div class="wrap hero-top">
+      <div class="reveal">
+        <span class="eyebrow">Innenausbau seit 1947</span>
+        <h1><span class="nw">Boden, Decke, Wände.</span><br><span class="accent">Ein Partner</span> <em>für alles.</em></h1>
+      </div>
+      <div class="reveal">
+        <p class="lead">Maler, Gipser, Bodenleger, Plattenleger und Tapezierer unter einem Dach. Sie haben einen Ansprechpartner und erhalten eine Offerte, und alle Gewerke sind sauber aufeinander abgestimmt.</p>
+        <div class="hero-ctas">
+          <a href="#kontakt" class="btn btn-primary">Kostenlose Offerte anfragen <svg><use href="#arrow"/></svg></a>
+          <a href="tel:+41627878844" class="btn btn-ghost"><svg><use href="#phone"/></svg> 062 787 88 44</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-stage">
+      <div class="hero-media">
+        <div class="hero-parallax">
+          <img src="img/bernasconi_fototapete-wohnzimmer.jpg" alt="Wohnzimmer mit grossflächiger Fototapete, umgesetzt von Bernasconi" width="1920" height="523" fetchpriority="high">
+        </div>
+      </div>
+      <div class="float-card float-since">
+        <div class="yr">6 → 1</div>
+        <small>Gewerke · Ansprechpartner</small>
+      </div>
+      <div class="float-card float-rating">
+        <svg width="32" height="32"><use href="#google"/></svg>
+        <div>
+          <div style="display:flex;align-items:center;gap:8px"><span class="big">4.9</span><span class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span></div>
+          <small>Google-Bewertungen</small>
+        </div>
+      </div>
+      <span class="hero-caption">Projektbeispiel · Fototapete im Wohnraum</span>
+    </div>
+
+    <div class="wrap">
+      <div class="hero-trust reveal">
+        <div class="trust-item">
+          <div class="g-badge"><svg><use href="#google"/></svg></div>
+          <div>
+            <strong>4.9 <span class="stars" aria-label="5 von 5 Sternen"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span></strong>
+            <span>aus 127 Google-Bewertungen</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div><strong>75+ Jahre</strong><span>Erfahrung seit 1947</span></div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon"><svg><use href="#pin"/></svg></div>
+          <div><strong>8 Standorte</strong><span>in der ganzen Schweiz</span></div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <div><strong>Verbandsmitglied</strong><span>SMGV · Boden Schweiz</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="trade-strip" aria-hidden="true">
+    <div class="trade-track">
+      <span>Malerarbeiten</span><span>Gipserarbeiten</span><span>Tapezieren</span><span>Bodenbeläge</span><span>Parkett</span><span>Platten</span><span>Teppichreinigung</span><span>Stucco Veneziano</span><span>Fassaden</span>
+      <span>Malerarbeiten</span><span>Gipserarbeiten</span><span>Tapezieren</span><span>Bodenbeläge</span><span>Parkett</span><span>Platten</span><span>Teppichreinigung</span><span>Stucco Veneziano</span><span>Fassaden</span>
+    </div>
+  </div>
+
+  <!-- Warum aus einer Hand -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Warum Bernasconi</span>
+        <h2>Ein Ansprechpartner <em>statt fünf Handwerker.</em></h2>
+        <p class="lead">Bei Neubau, Umbau oder Renovation kostet die Koordination der Gewerke oft mehr Nerven als die Arbeit selbst. Diese Koordination übernehmen wir für Sie.</p>
+      </div>
+      <div class="compare">
+        <div class="compare-card old reveal">
+          <span class="tag">Der übliche Weg</span>
+          <h3>Mehrere Betriebe einzeln beauftragen</h3>
+          <p class="sub">Viel Aufwand, und die Verantwortung liegt bei Ihnen.</p>
+          <ul>
+            <li><svg><use href="#x"/></svg> Mehrere Offerten einholen und vergleichen</li>
+            <li><svg><use href="#x"/></svg> Termine zwischen den Gewerken selbst koordinieren</li>
+            <li><svg><use href="#x"/></svg> Verzögerungen, wenn ein Betrieb auf den anderen wartet</li>
+            <li><svg><use href="#x"/></svg> Bei Mängeln ist unklar, wer verantwortlich ist</li>
+          </ul>
+        </div>
+        <div class="compare-card new reveal">
+          <span class="tag">Mit Bernasconi</span>
+          <h3>Alles aus einer Hand</h3>
+          <p class="sub">Eine Projektleitung, die alle Gewerke steuert.</p>
+          <ul>
+            <li><svg><use href="#check"/></svg> Eine Offerte für Boden, Decke und Wände</li>
+            <li><svg><use href="#check"/></svg> Ein fester Ansprechpartner von Anfang bis Abnahme</li>
+            <li><svg><use href="#check"/></svg> Eigene Fachleute, die Arbeiten greifen nahtlos ineinander</li>
+            <li><svg><use href="#check"/></svg> Klare Verantwortung und Garantie aus einer Hand</li>
+          </ul>
+        </div>
+      </div>
+      <div class="stats reveal">
+        <div class="stat"><div class="num">75<span>+</span></div><p>Jahre Erfahrung im Innenausbau, gegründet 1947</p></div>
+        <div class="stat"><div class="num">1</div><p>Ansprechpartner für Ihr ganzes Projekt</p></div>
+        <div class="stat"><div class="num">8</div><p>Standorte zwischen Basel, Bern und Luzern</p></div>
+        <div class="stat"><div class="num">6</div><p>Gewerke unter einem Dach</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Leistungen -->
+  <section class="section" id="leistungen" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Leistungen</span>
+        <h2>Alles für Ihre Räume, <em>fachgerecht ausgeführt.</em></h2>
+        <p class="lead">Ob Privatwohnung, Bürogebäude oder Liegenschaft: Wir gestalten Flächen in Immobilien jeder Art, stilsicher und termingerecht.</p>
+      </div>
+      <div class="services">
+        <article class="service reveal" tabindex="0" aria-label="Malerarbeiten – Details anzeigen">
+          <div class="service-front">
+            <div class="service-top">
+              <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="15" height="6" rx="1.5"/><path d="M18 6h2a1 1 0 011 1v3a1 1 0 01-1 1h-8v3"/><rect x="10" y="14" width="4" height="7" rx="1"/></svg></div>
+              <span class="bkp">BKP 285 / 227</span>
+            </div>
+            <h3>Malerarbeiten</h3>
+            <p>Innen und aussen, vom Allergikeranstrich bis zur Fassade.</p>
+            <div class="chips"><span>Antischimmel</span><span>Stucco Veneziano</span><span>Lasuren</span><span>Graffiti-Entfernung</span></div>
+            <span class="service-more"><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>So arbeiten wir</span>
+          </div>
+          <div class="service-detail">
+            <span class="detail-kicker">So arbeiten wir</span>
+            <h3>Malerarbeiten</h3>
+            <p>Wir prüfen den Untergrund, decken alles sauber ab und beraten Sie mit echten Farbmustern. Vom einfachen Anstrich bis zur Spezialtechnik.</p>
+            <ul class="detail-list">
+              <li><svg><use href="#check"/></svg>Untergrundprüfung und Schutz von Möbeln und Böden</li>
+              <li><svg><use href="#check"/></svg>Farbberatung mit Mustern vor Ort</li>
+              <li><svg><use href="#check"/></svg>Stucco Veneziano, Lasuren, Antischimmel</li>
+            </ul>
+            <a href="#kontakt" class="detail-cta" data-service="Malerarbeiten">Offerte für Malerarbeiten <svg><use href="#arrow"/></svg></a>
+          </div>
+        </article>
+
+        <article class="service reveal" tabindex="0" aria-label="Gipserarbeiten – Details anzeigen">
+          <div class="service-front">
+            <div class="service-top">
+              <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l7-7"/><path d="M14 4l6 6-8 8-6-6z"/><path d="M14 4l2-2 6 6-2 2"/></svg></div>
+              <span class="bkp">BKP 271</span>
+            </div>
+            <h3>Gipserarbeiten</h3>
+            <p>Saubere Oberflächen und Trockenbau, auch im bewohnten Zustand.</p>
+            <div class="chips"><span>Abrieb</span><span>Risssanierung</span><span>Trockenbau</span><span>Stuckprofile</span></div>
+            <span class="service-more"><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>So arbeiten wir</span>
+          </div>
+          <div class="service-detail">
+            <span class="detail-kicker">So arbeiten wir</span>
+            <h3>Gipserarbeiten</h3>
+            <p>Ebene, rissfreie Flächen sind die Basis für jeden schönen Raum. Wir sanieren Risse, erneuern Abriebe und bauen neue Wände im Trockenbau.</p>
+            <ul class="detail-list">
+              <li><svg><use href="#check"/></svg>Risssanierung mit möglichst wenig Staub</li>
+              <li><svg><use href="#check"/></svg>Trockenbau für neue Raumaufteilungen</li>
+              <li><svg><use href="#check"/></svg>Stuckprofile und Fassadensanierung</li>
+            </ul>
+            <a href="#kontakt" class="detail-cta" data-service="Gipserarbeiten">Offerte für Gipserarbeiten <svg><use href="#arrow"/></svg></a>
+          </div>
+        </article>
+
+        <article class="service reveal" tabindex="0" aria-label="Tapezierarbeiten – Details anzeigen">
+          <div class="service-front">
+            <div class="service-top">
+              <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M9 9v12"/></svg></div>
+              <span class="bkp">BKP 282.1</span>
+            </div>
+            <h3>Tapezierarbeiten</h3>
+            <p>Design-, Foto- und Digitaltapeten aus führenden Kollektionen.</p>
+            <div class="chips"><span>Designtapeten</span><span>Fototapeten</span><span>Magnetwände</span><span>Rauhfaser</span></div>
+            <span class="service-more"><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>So arbeiten wir</span>
+          </div>
+          <div class="service-detail">
+            <span class="detail-kicker">So arbeiten wir</span>
+            <h3>Tapezierarbeiten</h3>
+            <p>Sie wählen im Showroom aus führenden Kollektionen. Wir bereiten den Untergrund vor und tapezieren passgenau mit sauberem Musteranschluss.</p>
+            <ul class="detail-list">
+              <li><svg><use href="#check"/></svg>Persönliche Beratung im Showroom</li>
+              <li><svg><use href="#check"/></svg>Fototapeten auch mit eigenen Motiven</li>
+              <li><svg><use href="#check"/></svg>Magnet- und Akzentwände</li>
+            </ul>
+            <a href="#kontakt" class="detail-cta" data-service="Tapezierarbeiten">Offerte für Tapezierarbeiten <svg><use href="#arrow"/></svg></a>
+          </div>
+        </article>
+
+        <article class="service reveal" tabindex="0" aria-label="Bodenbeläge – Details anzeigen">
+          <div class="service-front">
+            <div class="service-top">
+              <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l9-5 9 5-9 5z"/><path d="M3 12l9-5 9 5"/><path d="M7.5 9.5l9 5M16.5 9.5l-9 5"/></svg></div>
+              <span class="bkp">BKP 281.2 / 281.7</span>
+            </div>
+            <h3>Bodenbeläge</h3>
+            <p>Parkett, Teppich, Linoleum und mehr, inklusive Sockel und Profile.</p>
+            <div class="chips"><span>Parkett</span><span>Laminat</span><span>Teppich</span><span>Kork</span><span>PVC</span></div>
+            <span class="service-more"><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>So arbeiten wir</span>
+          </div>
+          <div class="service-detail">
+            <span class="detail-kicker">So arbeiten wir</span>
+            <h3>Bodenbeläge</h3>
+            <p>Wir beraten Sie zum passenden Belag für Ihre Nutzung, prüfen den Unterlagsboden und verlegen fachgerecht bis zum letzten Sockel.</p>
+            <ul class="detail-list">
+              <li><svg><use href="#check"/></svg>Parkett verlegen, ölen und versiegeln</li>
+              <li><svg><use href="#check"/></svg>Teppich, Linoleum, Kork und PVC</li>
+              <li><svg><use href="#check"/></svg>Sockelleisten und Übergangsprofile</li>
+            </ul>
+            <a href="#kontakt" class="detail-cta" data-service="Bodenbeläge">Offerte für Bodenbeläge <svg><use href="#arrow"/></svg></a>
+          </div>
+        </article>
+
+        <article class="service reveal" tabindex="0" aria-label="Boden- und Wandplatten – Details anzeigen">
+          <div class="service-front">
+            <div class="service-top">
+              <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg></div>
+              <span class="bkp">BKP 281.6 / 282.4</span>
+            </div>
+            <h3>Boden- &amp; Wandplatten</h3>
+            <p>Bad, Küche und Wohnräume in Keramik, Feinsteinzeug oder Naturstein.</p>
+            <div class="chips"><span>Feinsteinzeug</span><span>Naturstein</span><span>Glasmosaik</span><span>Kittfugen</span></div>
+            <span class="service-more"><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>So arbeiten wir</span>
+          </div>
+          <div class="service-detail">
+            <span class="detail-kicker">So arbeiten wir</span>
+            <h3>Boden- &amp; Wandplatten</h3>
+            <p>Für Bad, Küche und Wohnräume planen wir das Fugenbild im Voraus und verlegen präzise, mit dauerhaft dichten Anschlüssen.</p>
+            <ul class="detail-list">
+              <li><svg><use href="#check"/></svg>Keramik, Feinsteinzeug und Naturstein</li>
+              <li><svg><use href="#check"/></svg>Glasmosaik für besondere Akzente</li>
+              <li><svg><use href="#check"/></svg>Saubere, dichte Kittfugen</li>
+            </ul>
+            <a href="#kontakt" class="detail-cta" data-service="Platten">Offerte für Plattenarbeiten <svg><use href="#arrow"/></svg></a>
+          </div>
+        </article>
+
+        <article class="service reveal" tabindex="0" aria-label="Teppichreinigung – Details anzeigen">
+          <div class="service-front">
+            <div class="service-top">
+              <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7 6 11a6 6 0 01-12 0c0-4 3-7 6-11z"/><path d="M9.5 15a2.5 2.5 0 002.5 2.5"/></svg></div>
+              <span class="bkp">Service</span>
+            </div>
+            <h3>Teppichreinigung</h3>
+            <p>Professionelle Reinigung und Pflege, damit Beläge länger schön bleiben.</p>
+            <div class="chips"><span>Tiefenreinigung</span><span>Fleckentfernung</span><span>Pflegetipps</span></div>
+            <span class="service-more"><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>So arbeiten wir</span>
+          </div>
+          <div class="service-detail">
+            <span class="detail-kicker">So arbeiten wir</span>
+            <h3>Teppichreinigung</h3>
+            <p>Mit professionellen Verfahren entfernen wir Schmutz, Flecken und Gerüche schonend und zeigen Ihnen, wie Ihre Beläge lange schön bleiben.</p>
+            <ul class="detail-list">
+              <li><svg><use href="#check"/></svg>Schonende Tiefenreinigung</li>
+              <li><svg><use href="#check"/></svg>Fleck- und Geruchsentfernung</li>
+              <li><svg><use href="#check"/></svg>Pflegetipps für zuhause</li>
+            </ul>
+            <a href="#kontakt" class="detail-cta" data-service="Teppichreinigung">Offerte für Teppichreinigung <svg><use href="#arrow"/></svg></a>
+          </div>
+        </article>
+      </div>
+      <p class="services-hint"><span class="mouse">Fahren Sie mit der Maus über eine Leistung, um mehr zu erfahren.</span><span class="touch">Tippen Sie auf eine Leistung, um mehr zu erfahren.</span></p>
+    </div>
+  </section>
+
+  <!-- Bewertungen -->
+  <section class="section reviews-section" id="bewertungen">
+    <div class="wrap">
+      <div class="reviews-head">
+        <div class="reveal">
+          <span class="eyebrow">Kundenstimmen</span>
+          <h2 style="margin-top:16px">Was unsere Kundschaft <em>über uns sagt.</em></h2>
+          <p class="lead">Privatkundschaft, Verwaltungen und Architekten vertrauen auf unsere Arbeit. Hier ein Auszug aus unseren Google-Bewertungen.</p>
+          <div class="mentions">
+            <h4>Häufig erwähnt</h4>
+            <div class="mention-chips">
+              <span>Saubere Arbeit <b>48</b></span><span>Pünktlich <b>36</b></span><span>Kompetente Beratung <b>31</b></span><span>Ein Ansprechpartner <b>24</b></span><span>Faire Preise <b>19</b></span>
+            </div>
+          </div>
+        </div>
+        <div class="rating-card reveal">
+          <div class="rating-top">
+            <div class="score">4.9</div>
+            <div>
+              <div class="stars" aria-label="5 von 5 Sternen"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+              <div class="g-line"><svg><use href="#google"/></svg> Google-Bewertungen</div>
+              <p>Durchschnitt aus 127 Rezensionen</p>
+            </div>
+          </div>
+          <ul class="dist" aria-label="Verteilung der Bewertungen">
+            <li><span>5 <svg><use href="#star"/></svg></span><span class="bar"><i style="--w:88%"></i></span><span>112</span></li>
+            <li><span>4 <svg><use href="#star"/></svg></span><span class="bar"><i style="--w:9%"></i></span><span>11</span></li>
+            <li><span>3 <svg><use href="#star"/></svg></span><span class="bar"><i style="--w:2.4%"></i></span><span>3</span></li>
+            <li><span>2 <svg><use href="#star"/></svg></span><span class="bar"><i style="--w:0%"></i></span><span>0</span></li>
+            <li><span>1 <svg><use href="#star"/></svg></span><span class="bar"><i style="--w:1%"></i></span><span>1</span></li>
+          </ul>
+          <a href="#" class="btn btn-ghost"><svg><use href="#google"/></svg> Alle Bewertungen auf Google</a>
+        </div>
+      </div>
+    </div>
+    <div class="marquee" data-marquee>
+      <div class="marquee-track">
+          <article class="review">
+            <div class="review-head"><div class="avatar" style="background:#5b7fbf">S</div><div><strong>Sandra K.</strong><small>vor 2 Wochen</small></div><svg class="g"><use href="#google"/></svg></div>
+            <div class="stars" aria-label="5 von 5 Sternen"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+            <p>Wir haben unsere ganze Wohnung renovieren lassen: Parkett, Malerarbeiten und das Bad. Alles lief über einen Ansprechpartner und war pünktlich fertig. Sehr empfehlenswert!</p>
+            <div class="meta"><svg><use href="#check"/></svg>Renovation · Aarburg</div>
+          </article>
+          <article class="review">
+            <div class="review-head"><div class="avatar" style="background:#3a9b35">M</div><div><strong>Marco B.</strong><small>vor 1 Monat</small></div><svg class="g"><use href="#google"/></svg></div>
+            <div class="stars" aria-label="5 von 5 Sternen"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+            <p>Kompetente Beratung im Showroom und eine saubere Ausführung. Die Handwerker waren freundlich und haben alles tipptopp hinterlassen.</p>
+            <div class="meta"><svg><use href="#check"/></svg>Tapezierarbeiten · Olten</div>
+          </article>
+          <article class="review">
+            <div class="review-head"><div class="avatar" style="background:#c7772f">R</div><div><strong>Regula H.</strong><small>vor 1 Monat</small></div><svg class="g"><use href="#google"/></svg></div>
+            <div class="stars" aria-label="5 von 5 Sternen"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+            <p>Als Liegenschaftsverwaltung arbeiten wir seit Jahren mit Bernasconi zusammen. Zuverlässig, schnelle Reaktion und faire Preise.</p>
+            <div class="meta"><svg><use href="#check"/></svg>Verwaltung · Basel</div>
+          </article>
+          <article class="review">
+            <div class="review-head"><div class="avatar" style="background:#8a5bbf">T</div><div><strong>Thomas W.</strong><small>vor 2 Monaten</small></div><svg class="g"><use href="#google"/></svg></div>
+            <div class="stars" aria-label="5 von 5 Sternen"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+            <p>Risse in der Decke sanieren und neu streichen: Die Offerte kam innert zwei Tagen, die Arbeit war in drei Tagen erledigt, alles sauber abgedeckt.</p>
+            <div class="meta"><svg><use href="#check"/></svg>Gipser & Maler · Bern</div>
+          </article>
+          <article class="review">
+            <div class="review-head"><div class="avatar" style="background:#d7141a">N</div><div><strong>Nadine F.</strong><small>vor 3 Monaten</small></div><svg class="g"><use href="#google"/></svg></div>
+            <div class="stars" aria-label="5 von 5 Sternen"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+            <p>Unsere Fototapete im Wohnzimmer ist ein echter Hingucker geworden. Die Beratung bei der Motivwahl war super.</p>
+            <div class="meta"><svg><use href="#check"/></svg>Fototapete · Luzern</div>
+          </article>
+      </div>
+    </div>
+    <div class="marquee reverse" data-marquee>
+      <div class="marquee-track">
+          <article class="review">
+            <div class="review-head"><div class="avatar" style="background:#2f8f8a">P</div><div><strong>Peter S.</strong><small>vor 4 Monaten</small></div><svg class="g"><use href="#google"/></svg></div>
+            <div class="stars" aria-label="5 von 5 Sternen"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+            <p>Neue Plattenböden im ganzen Erdgeschoss. Sehr präzise Arbeit, schöne Fugenbilder, und die Termine wurden eingehalten.</p>
+            <div class="meta"><svg><use href="#check"/></svg>Plattenarbeiten · Solothurn</div>
+          </article>
+          <article class="review">
+            <div class="review-head"><div class="avatar" style="background:#b0527a">D</div><div><strong>Daniela R.</strong><small>vor 4 Monaten</small></div><svg class="g"><use href="#google"/></svg></div>
+            <div class="stars" aria-label="5 von 5 Sternen"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+            <p>Vom ersten Termin bis zur Abnahme top organisiert. Plattenleger und Maler haben sich perfekt abgestimmt, wir mussten nichts koordinieren.</p>
+            <div class="meta"><svg><use href="#check"/></svg>Küche & Bad · Rotkreuz</div>
+          </article>
+          <article class="review">
+            <div class="review-head"><div class="avatar" style="background:#4f6d8f">U</div><div><strong>Urs L.</strong><small>vor 5 Monaten</small></div><svg class="g"><use href="#google"/></svg></div>
+            <div class="stars" aria-label="5 von 5 Sternen"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+            <p>Treppenhaus in unserem Mehrfamilienhaus neu gestrichen. Die Mieter wurden vorab informiert, alles lief reibungslos.</p>
+            <div class="meta"><svg><use href="#check"/></svg>Treppenhaus · Baden</div>
+          </article>
+          <article class="review">
+            <div class="review-head"><div class="avatar" style="background:#a0782f">A</div><div><strong>Andrea M.</strong><small>vor 6 Monaten</small></div><svg class="g"><use href="#google"/></svg></div>
+            <div class="stars" aria-label="5 von 5 Sternen"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+            <p>Unser altes Parkett wurde geschliffen und geölt. Es sieht aus wie neu, und die Arbeit war in zwei Tagen erledigt.</p>
+            <div class="meta"><svg><use href="#check"/></svg>Parkett · Therwil</div>
+          </article>
+          <article class="review">
+            <div class="review-head"><div class="avatar" style="background:#5f8f3a">H</div><div><strong>Hans P.</strong><small>vor 7 Monaten</small></div><svg class="g"><use href="#google"/></svg></div>
+            <div class="stars" aria-label="5 von 5 Sternen"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div>
+            <p>Faire Offerte, pünktlicher Start, saubere Arbeit. So wünscht man sich Handwerker.</p>
+            <div class="meta"><svg><use href="#check"/></svg>Malerarbeiten · Aarburg</div>
+          </article>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="placeholder-note">Entwurf: Platzhalter-Rezensionen und -Zahlen, werden durch echte Google-Bewertungen ersetzt.</div>
+    </div>
+  </section>
+
+  <!-- Tapeten -->
+  <section class="section" id="tapeten">
+    <div class="wrap">
+      <div class="wp-head">
+        <div class="reveal">
+          <span class="eyebrow">Tapeten &amp; Showroom</span>
+          <h2 style="margin-top:16px">Wände, die <em>Geschichten erzählen.</em></h2>
+          <p class="lead" style="margin-top:16px;margin-bottom:0">Ein umfassendes Sortiment an Design-, Foto- und Digitaltapeten von renommierten Herstellern. Lassen Sie sich in unserer Wand- und Bodenbelagsausstellung beraten.</p>
+        </div>
+        <div class="reveal">
+          <ul class="feature-list">
+            <li><svg><use href="#check"/></svg> Individuelle Wandgestaltung mit eigenen Bildwelten</li>
+            <li><svg><use href="#check"/></svg> Langlebige Profiqualität in Material und Struktur</li>
+            <li><svg><use href="#check"/></svg> Für Privat- und Objektbereich</li>
+            <li><svg><use href="#check"/></svg> Grosse Motivauswahl im Bildarchiv</li>
+          </ul>
+          <a href="#kontakt" class="btn btn-primary">Beratungstermin vereinbaren <svg><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="acc reveal" id="wpAcc">
+        <div class="acc-panel active" tabindex="0" role="button" aria-label="Zoffany: Opulente, kunstvolle Muster">
+          <img src="img/zoffany-banner.jpg" alt="Tapete von Zoffany" loading="lazy">
+          <span class="acc-num">01</span>
+          <span class="acc-label">Zoffany</span>
+          <div class="acc-info">
+            <h3>Zoffany</h3>
+            <p>Opulente, kunstvolle Muster</p>
+            <div class="acc-tags"><span>Klassisch</span><span>Luxus</span></div>
+          </div>
+        </div>
+        <div class="acc-panel" tabindex="0" role="button" aria-label="Komar: Fototapeten im XXL-Format">
+          <img src="img/komar-banner.jpg" alt="Tapete von Komar" loading="lazy">
+          <span class="acc-num">02</span>
+          <span class="acc-label">Komar</span>
+          <div class="acc-info">
+            <h3>Komar</h3>
+            <p>Fototapeten im XXL-Format</p>
+            <div class="acc-tags"><span>Fototapete</span><span>Panorama</span></div>
+          </div>
+        </div>
+        <div class="acc-panel" tabindex="0" role="button" aria-label="Eijffinger: Grafische Muster, kräftige Farben">
+          <img src="img/eijffinger-banner.jpg" alt="Tapete von Eijffinger" loading="lazy">
+          <span class="acc-num">03</span>
+          <span class="acc-label">Eijffinger</span>
+          <div class="acc-info">
+            <h3>Eijffinger</h3>
+            <p>Grafische Muster, kräftige Farben</p>
+            <div class="acc-tags"><span>Geometrisch</span><span>Modern</span></div>
+          </div>
+        </div>
+        <div class="acc-panel" tabindex="0" role="button" aria-label="Morris &amp; Co.: Florale Klassiker mit Geschichte">
+          <img src="img/morris-banner.jpg" alt="Tapete von Morris &amp; Co." loading="lazy">
+          <span class="acc-num">04</span>
+          <span class="acc-label">Morris &amp; Co.</span>
+          <div class="acc-info">
+            <h3>Morris &amp; Co.</h3>
+            <p>Florale Klassiker mit Geschichte</p>
+            <div class="acc-tags"><span>Floral</span><span>Heritage</span></div>
+          </div>
+        </div>
+        <div class="acc-panel" tabindex="0" role="button" aria-label="Harlequin: Mutige Farben, verspielte Motive">
+          <img src="img/harlequin-banner.jpg" alt="Tapete von Harlequin" loading="lazy">
+          <span class="acc-num">05</span>
+          <span class="acc-label">Harlequin</span>
+          <div class="acc-info">
+            <h3>Harlequin</h3>
+            <p>Mutige Farben, verspielte Motive</p>
+            <div class="acc-tags"><span>Farbenfroh</span><span>Statement</span></div>
+          </div>
+        </div>
+        <div class="acc-panel" tabindex="0" role="button" aria-label="Rasch: Botanische Motive mit Tiefe">
+          <img src="img/rasch-banner.jpg" alt="Tapete von Rasch" loading="lazy">
+          <span class="acc-num">06</span>
+          <span class="acc-label">Rasch</span>
+          <div class="acc-info">
+            <h3>Rasch</h3>
+            <p>Botanische Motive mit Tiefe</p>
+            <div class="acc-tags"><span>Natur</span><span>Dunkel</span></div>
+          </div>
+        </div>
+        <div class="acc-panel" tabindex="0" role="button" aria-label="Arte: Designtapeten mit Charakter">
+          <img src="img/arte-banner.jpg" alt="Tapete von Arte" loading="lazy">
+          <span class="acc-num">07</span>
+          <span class="acc-label">Arte</span>
+          <div class="acc-info">
+            <h3>Arte</h3>
+            <p>Designtapeten mit Charakter</p>
+            <div class="acc-tags"><span>Struktur</span><span>Design</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="acc-hint"><span class="mouse">Fahren Sie über die Bilder, um die Kollektionen zu entdecken.</span><span class="touch">Wischen Sie, um alle Kollektionen zu sehen.</span></p>
+      <div class="brands-wrap reveal">
+        <h4>Unsere Marken</h4>
+        <div class="marquee logo-marquee" data-marquee>
+          <div class="marquee-track">
+            <div class="logo-tile"><img src="img/zoffany_logo.png" alt="Zoffany" loading="lazy"></div>
+            <div class="logo-tile"><img src="img/morris_co_logo.png" alt="Morris &amp; Co." loading="lazy"></div>
+            <div class="logo-tile"><img src="img/scion_logo.png" alt="Scion" loading="lazy"></div>
+            <div class="logo-tile"><img src="img/harlequin_logo.jpg" alt="Harlequin" loading="lazy"></div>
+            <div class="logo-tile"><img src="img/elitis_logo.png" alt="Elitis" loading="lazy"></div>
+            <div class="logo-tile"><img src="img/arte-international-logo.jpg" alt="Arte International" loading="lazy"></div>
+            <div class="logo-tile"><img src="img/omexco_logo.png" alt="Omexco" loading="lazy"></div>
+            <div class="logo-tile"><img src="img/marburg_logo.png" alt="Marburg" loading="lazy"></div>
+            <div class="logo-tile"><img src="img/rasch_logo.png" alt="Rasch" loading="lazy"></div>
+            <div class="logo-tile"><img src="img/komar_logo.png" alt="Komar" loading="lazy"></div>
+            <div class="logo-tile"><img src="img/khroma_logo.png" alt="Khroma" loading="lazy"></div>
+            <div class="logo-tile"><img src="img/eijffinger_logo.jpg" alt="Eijffinger" loading="lazy"></div>
+            <div class="logo-tile"><img src="img/grandeco_logo.jpg" alt="Grandeco" loading="lazy"></div>
+            <div class="logo-tile"><img src="img/lim_handtryck_logo.png" alt="Lim Handtryck" loading="lazy"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Ablauf -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">So einfach geht's</span>
+        <h2>In vier Schritten <em>zum fertigen Raum.</em></h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><h3>Anfrage</h3><p>Sie schildern Ihr Projekt telefonisch oder über das Formular. Wir melden uns innert 24 Stunden.</p></div>
+        <div class="step reveal"><h3>Beratung</h3><p>Besichtigung vor Ort oder Beratung im Showroom, mit Material- und Farbmustern.</p></div>
+        <div class="step reveal"><h3>Offerte</h3><p>Sie erhalten eine transparente Offerte für alle Gewerke mit klarem Terminplan.</p></div>
+        <div class="step reveal"><h3>Ausführung</h3><p>Unsere Fachleute arbeiten sauber und koordiniert, bis zur gemeinsamen Abnahme.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Über uns -->
+  <section class="section reviews-section" id="ueber-uns">
+    <div class="wrap about">
+      <div class="about-img reveal">
+        <img src="img/bernasconi-aarburg-schweiz.jpg" alt="Hauptsitz von Bernasconi in Aarburg, Luftaufnahme" loading="lazy">
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">Über uns</span>
+        <h2 style="margin:16px 0">Seit über 75 Jahren <em>in guten Händen.</em></h2>
+        <p>Die Firma Bernasconi wurde 1947 gegründet und gehört heute zu den schweizweit führenden Unternehmen im Bereich «Boden Decke Wände». Qualifizierte Mitarbeitende lösen die Aufgaben unserer Kundschaft stilsicher, fachgerecht und prompt.</p>
+        <p>Unsere hohen Qualitätsansprüche gelten überall: von der Ausbildung unserer Lernenden bis zur Ausführung jeder einzelnen Dienstleistung.</p>
+        <div class="assoc">
+          <h4>Mitglied &amp; zertifiziert</h4>
+          <div class="assoc-logos">
+            <div><img src="img/maler-gipser-logo.png" alt="SMGV Schweizerischer Maler- und Gipserunternehmer-Verband" loading="lazy"></div>
+            <div><img src="img/vsi_asai_logo.jpg" alt="VSI ASAI" loading="lazy"></div>
+            <div><img src="img/boden-schweiz-logo.png" alt="Boden Schweiz" loading="lazy"></div>
+            <div><img src="img/ceruniq_logo.jpg" alt="Ceruniq" loading="lazy"></div>
+            <div><img src="img/chartalogo_de.png" alt="Charta Sicherheit – unterstützt durch Suva" loading="lazy"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Standorte -->
+  <section class="section" id="standorte">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Standorte</span>
+        <h2>Immer in <em>Ihrer Nähe.</em></h2>
+        <p class="lead">Acht Standorte in der Deutschschweiz bedeuten kurze Anfahrtswege und schnelle Reaktionszeiten.</p>
+      </div>
+      <div class="locations">
+        <div class="hq reveal">
+          <span class="tag" style="background:rgba(255,255,255,.18);color:#fff;align-self:flex-start;margin:0">Hauptsitz</span>
+          <h3>Aarburg</h3>
+          <address>Bernasconi Gemeinderschaft<br>Boden Decke Wände<br>Feldhofweg 1<br>CH-4663 Aarburg</address>
+          <div><a href="tel:+41627878844">062 787 88 44</a><br><a href="mailto:info@bernasconi.ch">info@bernasconi.ch</a></div>
+          <a href="#kontakt" class="btn">Termin vereinbaren</a>
+        </div>
+        <div class="loc-grid">
+          <div class="loc reveal"><svg><use href="#pin"/></svg><strong>Aarburg</strong><small>Hauptsitz</small></div>
+          <div class="loc reveal"><svg><use href="#pin"/></svg><strong>Baden</strong><small>Aargau</small></div>
+          <div class="loc reveal"><svg><use href="#pin"/></svg><strong>Basel</strong><small>Basel-Stadt</small></div>
+          <div class="loc reveal"><svg><use href="#pin"/></svg><strong>Bern</strong><small>Bern</small></div>
+          <div class="loc reveal"><svg><use href="#pin"/></svg><strong>Luzern</strong><small>Luzern</small></div>
+          <div class="loc reveal"><svg><use href="#pin"/></svg><strong>Rotkreuz</strong><small>Zug</small></div>
+          <div class="loc reveal"><svg><use href="#pin"/></svg><strong>Solothurn</strong><small>Solothurn</small></div>
+          <div class="loc reveal"><svg><use href="#pin"/></svg><strong>Therwil</strong><small>Basel-Land</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kontakt -->
+  <section id="kontakt">
+    <div class="wrap">
+      <div class="contact reveal">
+        <div>
+          <span class="eyebrow">Offerte anfragen</span>
+          <h2>Erzählen Sie uns <em>von Ihrem Projekt.</em></h2>
+          <p class="lead">Kostenlos und unverbindlich. Wir melden uns innert 24 Stunden mit einem Vorschlag für das weitere Vorgehen.</p>
+          <div class="contact-points">
+            <a href="tel:+41627878844"><span class="ci"><svg><use href="#phone"/></svg></span>062 787 88 44</a>
+            <a href="mailto:info@bernasconi.ch"><span class="ci"><svg><use href="#mail"/></svg></span>info@bernasconi.ch</a>
+          </div>
+        </div>
+        <form class="form" id="offerForm" novalidate>
+          <div class="form-row">
+            <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="f-phone">Telefon oder E-Mail</label><input id="f-phone" name="kontakt" required></div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="f-service">Leistung</label>
+              <select id="f-service" name="leistung">
+                <option>Mehrere Gewerke</option>
+                <option>Malerarbeiten</option>
+                <option>Gipserarbeiten</option>
+                <option>Tapezierarbeiten</option>
+                <option>Bodenbeläge</option>
+                <option>Platten</option>
+                <option>Teppichreinigung</option>
+              </select>
+            </div>
+            <div class="field"><label for="f-plz">PLZ / Ort</label><input id="f-plz" name="ort" autocomplete="postal-code"></div>
+          </div>
+          <div class="field"><label for="f-msg">Ihr Projekt</label><textarea id="f-msg" name="nachricht" placeholder="z. B. 4.5-Zimmer-Wohnung, neue Böden und Wände streichen"></textarea></div>
+          <button class="btn btn-primary" type="submit">Offerte anfragen <svg><use href="#arrow"/></svg></button>
+          <small>Kostenlos und unverbindlich. Ihre Daten werden vertraulich behandelt.</small>
+          <div class="form-success" role="status">
+            <svg><use href="#check"/></svg>
+            <h3 style="font-size:22px;margin-bottom:8px">Vielen Dank!</h3>
+            <p style="margin:0;color:var(--muted)">Wir melden uns innert 24 Stunden bei Ihnen.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="#top" class="logo" aria-label="Bernasconi">
+          <span class="logo-word">Bernasconi<small>.ch</small></span>
+          <span class="logo-rule"></span>
+          <span class="logo-sub">Boden Decke Wände</span>
+        </a>
+        <p>Ihr Spezialist bei Neubau, Umbau, Sanierung und Renovation. Individuelle Lösungen aus einer Hand.</p>
+      </div>
+      <div>
+        <h4>Leistungen</h4>
+        <ul><li><a href="#leistungen">Malen</a></li><li><a href="#leistungen">Gipsen</a></li><li><a href="#leistungen">Bodenbeläge</a></li><li><a href="#leistungen">Platten</a></li><li><a href="#tapeten">Tapeten</a></li></ul>
+      </div>
+      <div>
+        <h4>Unternehmen</h4>
+        <ul><li><a href="#ueber-uns">Über uns</a></li><li><a href="#standorte">Standorte</a></li><li><a href="#">Jobs &amp; Lehrstellen</a></li><li><a href="#">Prospekte &amp; Kataloge</a></li></ul>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <ul><li><a href="tel:+41627878844">062 787 88 44</a></li><li><a href="mailto:info@bernasconi.ch">info@bernasconi.ch</a></li><li><a href="#standorte">Feldhofweg 1, 4663 Aarburg</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Bernasconi Gemeinderschaft</span>
+      <span><a href="#">Impressum</a> · <a href="#">Datenschutz</a> · <a href="#">AGB</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar" id="mobileBar">
+  <a href="tel:+41627878844" class="btn btn-ghost"><svg><use href="#phone"/></svg> Anrufen</a>
+  <a href="#kontakt" class="btn btn-primary">Offerte anfragen</a>
+</div>
+
+<script>
+  // Theme-Umschalter
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById('themeToggle');
+    function current() {
+      var t = root.getAttribute('data-theme');
+      if (t) return t;
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    btn.addEventListener('click', function () {
+      var next = current() === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+  })();
+
+  // Header-Schatten, Mobile-Leiste
+  (function () {
+    var header = document.querySelector('.header');
+    var bar = document.getElementById('mobileBar');
+    var contact = document.getElementById('kontakt');
+    function onScroll() {
+      var y = window.scrollY;
+      header.classList.toggle('scrolled', y > 8);
+      var r = contact.getBoundingClientRect();
+      var contactVisible = r.top < window.innerHeight && r.bottom > 0;
+      bar.classList.toggle('show', y > 500 && !contactVisible);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+
+  // Mobile-Menü
+  (function () {
+    var t = document.getElementById('menuToggle');
+    var nav = document.getElementById('mobileNav');
+    t.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      t.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { nav.classList.remove('open'); t.setAttribute('aria-expanded', 'false'); });
+    });
+  })();
+
+  // Scroll-Reveal
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function (e) { io.observe(e); });
+  })();
+
+  // Hero-Parallax
+  (function () {
+    var par = document.querySelector('.hero-parallax');
+    var media = document.querySelector('.hero-media');
+    if (!par || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var ticking = false;
+    function update() {
+      var max = media.offsetHeight * 0.11;
+      var t = Math.min(window.scrollY * 0.12, max);
+      par.style.transform = 'translate3d(0,' + t.toFixed(1) + 'px,0)';
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { requestAnimationFrame(update); ticking = true; }
+    }, { passive: true });
+  })();
+
+  // Leistungs-Karten: Spotlight + Reveal ab Mausposition, Tippen auf Touch
+  (function () {
+    var cards = document.querySelectorAll('.service');
+    var canHover = window.matchMedia('(hover: hover)').matches;
+    var select = document.getElementById('f-service');
+    function setPos(card, e) {
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }
+    cards.forEach(function (card) {
+      card.addEventListener('pointerenter', function (e) { setPos(card, e); });
+      card.addEventListener('pointermove', function (e) { setPos(card, e); });
+      card.addEventListener('pointerleave', function (e) { setPos(card, e); });
+      card.addEventListener('click', function (e) {
+        if (e.target.closest('.detail-cta') || canHover) return;
+        setPos(card, e);
+        var willOpen = !card.classList.contains('open');
+        cards.forEach(function (c) { c.classList.remove('open'); });
+        if (willOpen) card.classList.add('open');
+      });
+      card.addEventListener('keydown', function (e) {
+        if ((e.key === 'Enter' || e.key === ' ') && e.target === card) {
+          e.preventDefault();
+          var cta = card.querySelector('.detail-cta');
+          if (cta) cta.focus();
+        }
+        if (e.key === 'Escape') { card.classList.remove('open'); card.blur(); }
+      });
+    });
+    document.querySelectorAll('.detail-cta').forEach(function (a) {
+      a.addEventListener('click', function () {
+        if (select && a.dataset.service) select.value = a.dataset.service;
+      });
+    });
+  })();
+
+  // Laufbänder: Inhalt duplizieren für nahtlose Schleife
+  (function () {
+    document.querySelectorAll('[data-marquee] .marquee-track').forEach(function (track) {
+      Array.prototype.slice.call(track.children).forEach(function (el) {
+        var c = el.cloneNode(true);
+        c.setAttribute('aria-hidden', 'true');
+        c.querySelectorAll('a, [tabindex]').forEach(function (n) { n.setAttribute('tabindex', '-1'); });
+        track.appendChild(c);
+      });
+    });
+  })();
+
+  // Tapeten-Akkordeon
+  (function () {
+    var acc = document.getElementById('wpAcc');
+    if (!acc) return;
+    var panels = acc.querySelectorAll('.acc-panel');
+    function activate(p) {
+      panels.forEach(function (x) { x.classList.toggle('active', x === p); });
+    }
+    panels.forEach(function (p) {
+      p.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') activate(p); });
+      p.addEventListener('focus', function () { activate(p); });
+      p.addEventListener('click', function () { activate(p); });
+    });
+  })();
+
+  // Formular (nur Frontend)
+  (function () {
+    var f = document.getElementById('offerForm');
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = f.querySelector('#f-name'), k = f.querySelector('#f-phone');
+      var ok = true;
+      [name, k].forEach(function (el) {
+        var bad = !el.value.trim();
+        el.style.borderColor = bad ? 'var(--brand)' : '';
+        if (bad) ok = false;
+      });
+      if (!ok) { (name.value.trim() ? k : name).focus(); return; }
+      f.classList.add('sent');
+    });
+  })();
+</script>
+</body>
+</html>
